@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSmart | Precision AI</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #10b981; /* Emerald Green */
+            --primary-dark: #059669;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f3f4f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            display: flex;
+            background-color: #fff;
+            overflow: hidden;
+        }
+
+        /* --- LEFT SIDE: Visual Brand --- */
+        .brand-section {
+            width: 40%;
+            /* Fixed: Stable, high-quality farm image */
+            background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            /* ... keep the rest of the properties ... */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 60px;
+            color: white;
+        }
+        
+        .brand-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8));
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .brand-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* --- RIGHT SIDE: The Dashboard --- */
+        .form-section {
+            width: 60%;
+            padding: 50px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .header h2 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--text-light);
+        }
+
+        /* Grid Layout for Form */
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 14px 14px 45px; /* Space for icon */
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--text-dark);
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+        
+        /* Validation Error Style */
+        input:invalid {
+            border-color: #ef4444;
+        }
+
+        /* Button Styling */
+        button {
+            grid-column: span 2;
+            padding: 16px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Result Card styling */
+        .result-card {
+            grid-column: span 2;
+            background: #ecfdf5;
+            border: 1px solid #d1fae5;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            color: #065f46;
+            font-weight: 600;
+            font-size: 1.3rem; /* Larger font for the crop name */
+            display: flex;
+            flex-direction: column; /* Stack image and text */
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            animation: slideUp 0.4s ease-out;
+            margin-top: 10px;
+        }
+        
+        /* New style for the crop image */
+        .crop-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%; /* Circular image */
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            body { flex-direction: column; overflow: auto; }
+            .brand-section { width: 100%; height: 250px; padding: 30px; }
+            .brand-content h1 { font-size: 2rem; }
+            .form-section { width: 100%; padding: 40px 20px; }
+        }
+
+        @media (max-width: 600px) {
+            form { grid-template-columns: 1fr; }
+            button, .result-card { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="brand-section">
+        <div class="brand-overlay"></div>
+        <div class="brand-content">
+            <h1>AgriSmart AI</h1>
+            <p>Precision agriculture powered by Machine Learning. Optimize your harvest with data-driven insights.</p>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="header">
+            <h2>Soil Analysis</h2>
+            <p>Enter your soil metrics below to get an instant crop recommendation.</p>
+        </div>
+
+        <form action="/predict" method="post">
+            
+            <div class="input-group">
+                <label>Nitrogen (N)</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-leaf"></i>
+                    <input type="number" step="0.1" min="0" max="300" name="N" placeholder="Ratio (0-300)" required value="{{ N if N is defined else '' }}">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Phosphorous (P)</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-flask"></i>
+                    <input type="number" step="0.1" min="0" max="300" name="P" placeholder="Ratio (0-300)" required value="{{ P if P is defined else '' }}">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Potassium (K)</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-bolt"></i>
+                    <input type="number" step="0.1" min="0" max="300" name="K" placeholder="Ratio (0-300)" required value="{{ K if K is defined else '' }}">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Temperature (°C)</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-temperature-half"></i>
+                    <input type="number" step="0.1" min="-10" max="60" name="temperature" placeholder="e.g. 26.5" required value="{{ temp if temp is defined else '' }}">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Humidity (%)</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-droplet"></i>
+                    <input type="number" step="0.1" min="0" max="100" name="humidity" placeholder="0 - 100" required value="{{ humidity if humidity is defined else '' }}">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>pH Level</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-vial"></i>
+                    <input type="number" step="0.1" min="0" max="14" name="ph" placeholder="0.0 - 14.0" required value="{{ ph if ph is defined else '' }}">
+                </div>
+            </div>
+
+            <div class="input-group" style="grid-column: span 2;">
+                <label>Rainfall (mm)</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-cloud-rain"></i>
+                    <input type="number" step="0.1" min="0" max="1000" name="rainfall" placeholder="Annual rainfall (0-1000mm)" required value="{{ rainfall if rainfall is defined else '' }}">
+                </div>
+            </div>
+
+            <button type="submit">
+                Run Analysis <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            {% if prediction_text %}
+            <div class="result-card">
+                {% if image_url %}
+                <img src="{{ image_url }}" alt="Crop Image" class="crop-image">
+                {% endif %}
+                <div>{{ prediction_text }}</div>
+            </div>
+            {% endif %}
+            
+        </form>
+    </div>
+
+</body>
+</html>
